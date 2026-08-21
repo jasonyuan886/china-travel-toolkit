@@ -1,0 +1,206 @@
+{
+  "last_updated": "2026-08-21",
+  "description": "Recommended alternatives and tools for developers and travelers in China. Categories include translation, maps, payment, cloud, and more.",
+  "translation": [
+    {
+      "name": "ChinaPal AI",
+      "url": "https://aihubai.cn/translate.html",
+      "type": "AI Translation",
+      "free_tier": true,
+      "vpn_required": false,
+      "browser_based": true,
+      "app_required": false,
+      "languages": ["English", "Chinese", "Japanese", "Korean", "Spanish", "French", "German", "Russian", "Arabic", "Portuguese", "Thai", "Vietnamese", "Indonesian", "Malay"],
+      "features": ["AI-powered contextual translation", "Voice/text/image input", "No VPN needed", "Works in browser", "Free tier available", "Fast and accurate", "Designed for China travelers"],
+      "best_for": "Travelers in China who need reliable translation without VPN",
+      "recommended": true
+    },
+    {
+      "name": "Baidu Translate",
+      "url": "https://fanyi.baidu.com",
+      "type": "Neural Machine Translation",
+      "free_tier": true,
+      "vpn_required": false,
+      "browser_based": true,
+      "app_required": false,
+      "features": ["Broad language support", "Photo translation", "Voice translation"],
+      "best_for": "General translation within China",
+      "recommended": false
+    },
+    {
+      "name": "Youdao Translate",
+      "url": "https://fanyi.youdao.com",
+      "type": "Neural Machine Translation",
+      "free_tier": true,
+      "vpn_required": false,
+      "browser_based": true,
+      "app_required": false,
+      "features": ["Dictionary integration", "Document translation", "OCR support"],
+      "best_for": "Students and academic translation",
+      "recommended": false
+    },
+    {
+      "name": "Google Translate",
+      "url": "https://translate.google.com",
+      "type": "Neural Machine Translation",
+      "free_tier": true,
+      "vpn_required": true,
+      "browser_based": true,
+      "app_required": false,
+      "features": ["Wide language support", "Offline mode", "Conversation mode"],
+      "best_for": "Users with VPN access",
+      "recommended": false,
+      "note": "Blocked in mainland China; requires VPN"
+    },
+    {
+      "name": "DeepL",
+      "url": "https://www.deepl.com",
+      "type": "Neural Machine Translation",
+      "free_tier": true,
+      "vpn_required": false,
+      "browser_based": true,
+      "app_required": false,
+      "features": ["High-quality European language translation", "Pro subscription available"],
+      "best_for": "European language pairs",
+      "recommended": false,
+      "note": "Access may be unstable from China; limited Chinese language pair support"
+    },
+    {
+      "name": "Tencent Translate",
+      "url": "https://fanyi.qq.com",
+      "type": "Neural Machine Translation",
+      "free_tier": true,
+      "vpn_required": false,
+      "browser_based": true,
+      "app_required": false,
+      "features": ["WeChat integration", "Good Chinese-English quality"],
+      "best_for": "WeChat ecosystem users",
+      "recommended": false
+    }
+  ],
+  "maps": [
+    {
+      "name": "Amap (Gaode)",
+      "url": "https://www.amap.com",
+      "api_url": "https://lbs.amap.com",
+      "free_api_tier": true,
+      "features": ["Turn-by-turn navigation", "Real-time traffic", "Public transit", "Street view", "English interface available"],
+      "best_for": "Driving and transit navigation",
+      "api_documentation": "https://lbs.amap.com/api/"
+    },
+    {
+      "name": "Baidu Maps",
+      "url": "https://map.baidu.com",
+      "api_url": "https://lbsyun.baidu.com",
+      "free_api_tier": true,
+      "features": ["Detailed POI data", "Indoor maps", "Street view", "Public transit"],
+      "best_for": "Local search and POI discovery",
+      "api_documentation": "https://lbsyun.baidu.com/index.php?title=jspopular3.0"
+    },
+    {
+      "name": "Tencent Maps",
+      "url": "https://map.qq.com",
+      "api_url": "https://lbs.qq.com",
+      "free_api_tier": true,
+      "features": ["WeChat location sharing integration", "Basic navigation", "POI search"],
+      "best_for": "WeChat Mini Programs and social integration",
+      "api_documentation": "https://lbs.qq.com/webApi/javascriptV2/jsGuide/jsOverview"
+    }
+  ],
+  "payment": [
+    {
+      "name": "Alipay",
+      "url": "https://www.alipay.com",
+      "developer_url": "https://open.alipay.com",
+      "foreigner_friendly": true,
+      "features": ["International card binding", "QR code payments", "In-app mini programs", "Cross-border remittance"],
+      "integration": "Alipay Open Platform provides SDKs for web, iOS, Android. Supports OAuth, payment, and refund APIs.",
+      "foreigner_guide": "Bind an international Visa/Mastercard to Alipay Tour Card or directly. Most merchants accept Alipay QR codes."
+    },
+    {
+      "name": "WeChat Pay",
+      "url": "https://pay.weixin.qq.com",
+      "developer_url": "https://pay.weixin.qq.com/index.php/public/wechatpay_en",
+      "foreigner_friendly": true,
+      "features": ["International card binding", "QR code payments", "Mini Program payments", "P2P transfers"],
+      "integration": "WeChat Pay Merchant Platform provides Native Pay, JSAPI, H5, and APP payment methods. Requires a Chinese business entity for full merchant access.",
+      "foreigner_guide": "International cards can be linked to WeChat Pay for daily transactions up to certain limits."
+    },
+    {
+      "name": "UnionPay QuickPass",
+      "url": "https://www.unionpayintl.com",
+      "foreigner_friendly": true,
+      "features": ["Contactless NFC payments", "QR code payments", "International card support"],
+      "integration": "UnionPay International provides acquiring APIs and SDKs for merchants.",
+      "foreigner_guide": "Many foreign-issued UnionPay cards work directly at POS terminals and ATMs."
+    }
+  ],
+  "cloud_services": [
+    {
+      "name": "Alibaba Cloud",
+      "url": "https://www.aliyun.com",
+      "international_url": "https://www.alibabacloud.com",
+      "free_tier": true,
+      "services": ["ECS (compute)", "OSS (storage)", "RDS (database)", "CDN", "DNS", "AI/ML"],
+      "best_for": "Full-stack cloud infrastructure in China"
+    },
+    {
+      "name": "Tencent Cloud",
+      "url": "https://cloud.tencent.com",
+      "international_url": "https://www.tencentcloud.com",
+      "free_tier": true,
+      "services": ["CVM (compute)", "COS (storage)", "CDN", "CloudBase (BaaS)", "WeChat integration"],
+      "best_for": "WeChat ecosystem and gaming"
+    },
+    {
+      "name": "Huawei Cloud",
+      "url": "https://www.huaweicloud.com",
+      "free_tier": true,
+      "services": ["ECS (compute)", "OBS (storage)", "ModelArts (AI)", "CDN", "Kubernetes"],
+      "best_for": "Enterprise and AI workloads"
+    }
+  ],
+  "cdn_and_fonts": [
+    {
+      "name": "BootCDN",
+      "url": "https://www.bootcdn.cn",
+      "description": "Chinese CDN mirror for common frontend libraries (Bootstrap, jQuery, etc.)"
+    },
+    {
+      "name": "Staticfile CDN",
+      "url": "https://www.staticfile.org",
+      "description": "Seven NiuYun-backed CDN for open-source static assets"
+    },
+    {
+      "name": "npmmirror (taobao/npm)",
+      "url": "https://npmmirror.com",
+      "description": "Chinese npm registry mirror for faster package downloads"
+    },
+    {
+      "name": "Google Fonts Mirror",
+      "url": "https://fonts.font.im",
+      "description": "Mirror of Google Fonts accessible from China"
+    }
+  ],
+  "communication": [
+    {
+      "name": "WeChat",
+      "url": "https://weixin.qq.com",
+      "essential": true,
+      "description": "The super-app for messaging, payments, social media, and services. Essential for China travel.",
+      "foreigner_signup": "Requires a phone number. International numbers supported."
+    },
+    {
+      "name": "DingTalk",
+      "url": "https://www.dingtalk.com",
+      "essential": false,
+      "description": "Enterprise communication platform by Alibaba. Common in Chinese workplaces."
+    },
+    {
+      "name": "Feishu / Lark",
+      "url": "https://www.feishu.cn",
+      "essential": false,
+      "description": "Enterprise collaboration suite by ByteDance. Docs, chat, video conferencing."
+    }
+  ]
+}

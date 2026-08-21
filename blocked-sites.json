@@ -1,0 +1,86 @@
+{
+  "last_updated": "2026-08-21",
+  "description": "A curated list of websites and services blocked or restricted in mainland China. Status may vary by region and ISP. For developers building apps for China travelers.",
+  "categories": {
+    "search_engines": [
+      {"name": "Google", "domain": "google.com", "status": "blocked", "alternatives": ["Bing China (cn.bing.com)", "Baidu (baidu.com)", "Sogou (sogou.com)"]},
+      {"name": "DuckDuckGo", "domain": "duckduckgo.com", "status": "blocked", "alternatives": ["Bing China", "Baidu"]},
+      {"name": "Google Scholar", "domain": "scholar.google.com", "status": "blocked", "alternatives": ["CNKI Scholar", "Wanfang Data"]}
+    ],
+    "social_media": [
+      {"name": "Facebook", "domain": "facebook.com", "status": "blocked", "alternatives": ["WeChat (weixin.qq.com)", "Weibo (weibo.com)"]},
+      {"name": "Instagram", "domain": "instagram.com", "status": "blocked", "alternatives": ["Xiaohongshu/RED (xiaohongshu.com)", "WeChat Moments"]},
+      {"name": "Twitter / X", "domain": "twitter.com", "status": "blocked", "alternatives": ["Weibo", "WeChat Channels"]},
+      {"name": "YouTube", "domain": "youtube.com", "status": "blocked", "alternatives": ["Bilibili (bilibili.com)", "Youku (youku.com)", "Tencent Video (v.qq.com)"]},
+      {"name": "TikTok international", "domain": "tiktok.com", "status": "blocked", "alternatives": ["Douyin (douyin.com)", "Kuaishou (kuaishou.com)"]},
+      {"name": "Reddit", "domain": "reddit.com", "status": "blocked", "alternatives": ["Zhihu (zhihu.com)", "Baidu Tieba"]},
+      {"name": "LinkedIn", "domain": "linkedin.com", "status": "blocked", "alternatives": ["Maimai (maimai.cn)", "WeChat Work"]},
+      {"name": "Pinterest", "domain": "pinterest.com", "status": "blocked", "alternatives": ["Xiaohongshu/RED", "Huaban (huaban.com)"]},
+      {"name": "Tumblr", "domain": "tumblr.com", "status": "blocked", "alternatives": []},
+      {"name": "Threads", "domain": "threads.net", "status": "blocked", "alternatives": []}
+    ],
+    "messaging": [
+      {"name": "WhatsApp", "domain": "whatsapp.com", "status": "blocked", "alternatives": ["WeChat (weixin.qq.com)", "QQ"]},
+      {"name": "Telegram", "domain": "telegram.org", "status": "blocked", "alternatives": ["WeChat", "QQ"]},
+      {"name": "Signal", "domain": "signal.org", "status": "blocked", "alternatives": ["WeChat"]},
+      {"name": "Discord", "domain": "discord.com", "status": "blocked", "alternatives": ["QQ Group", "WeChat Group", "Feishu/Lark"]},
+      {"name": "Slack", "domain": "slack.com", "status": "restricted", "alternatives": ["Feishu/Lark (feishu.cn)", "DingTalk (dingtalk.com)", "WeChat Work"]},
+      {"name": "Line", "domain": "line.me", "status": "blocked", "alternatives": ["WeChat"]},
+      {"name": "KakaoTalk", "domain": "kakaotalk.com", "status": "blocked", "alternatives": ["WeChat"]}
+    ],
+    "productivity": [
+      {"name": "Google Drive", "domain": "drive.google.com", "status": "blocked", "alternatives": ["Baidu Wangpan (pan.baidu.com)", "Aliyun Drive (alipan.com)"]},
+      {"name": "Google Docs", "domain": "docs.google.com", "status": "blocked", "alternatives": ["Tencent Docs (docs.qq.com)", "Feishu Docs", "WPS (wps.cn)"]},
+      {"name": "Gmail", "domain": "mail.google.com", "status": "blocked", "alternatives": ["QQ Mail (mail.qq.com)", "NetEase Mail (mail.163.com)"]},
+      {"name": "Notion", "domain": "notion.so", "status": "blocked", "alternatives": ["Feishu Docs", "Yuque (yuque.com)", "Wolai (wolai.com)"]},
+      {"name": "GitHub", "domain": "github.com", "status": "accessible", "alternatives": ["Gitee (gitee.com)", "GitLab China"]},
+      {"name": "Dropbox", "domain": "dropbox.com", "status": "blocked", "alternatives": ["Baidu Wangpan", "Aliyun Drive"]},
+      {"name": "Evernote", "domain": "evernote.com", "status": "restricted", "alternatives": ["Youdao Note (note.youdao.com)", "Yinxiang Biji (yinxiang.com)"]},
+      {"name": "Figma", "domain": "figma.com", "status": "restricted", "alternatives": ["MasterGo (mastergo.com)", "Pixso (pixso.cn)", "Lanhu (lanhuapp.com)"]},
+      {"name": "Trello", "domain": "trello.com", "status": "restricted", "alternatives": ["Teambition (teambition.com)", "PingCode"]}
+    ],
+    "news_and_media": [
+      {"name": "BBC News", "domain": "bbc.com", "status": "blocked", "alternatives": ["Xinhua (xinhuanet.com)", "China Daily (chinadaily.com.cn)"]},
+      {"name": "CNN", "domain": "cnn.com", "status": "blocked", "alternatives": []},
+      {"name": "The New York Times", "domain": "nytimes.com", "status": "blocked", "alternatives": []},
+      {"name": "Bloomberg", "domain": "bloomberg.com", "status": "blocked", "alternatives": ["Caijing (caijing.com.cn)", "Yicai (yicai.com)"]},
+      {"name": "Reuters", "domain": "reuters.com", "status": "blocked", "alternatives": []},
+      {"name": "The Wall Street Journal", "domain": "wsj.com", "status": "blocked", "alternatives": []},
+      {"name": "Wikipedia", "domain": "wikipedia.org", "status": "blocked", "alternatives": ["Baidu Baike (baike.baidu.com)"]}
+    ],
+    "streaming_and_entertainment": [
+      {"name": "Netflix", "domain": "netflix.com", "status": "blocked", "alternatives": ["iQiyi (iqiyi.com)", "Tencent Video (v.qq.com)", "Youku (youku.com)", "Mango TV (mgtv.com)"]},
+      {"name": "Spotify", "domain": "spotify.com", "status": "blocked", "alternatives": ["QQ Music (y.qq.com)", "NetEase Cloud Music (music.163.com)", "KuGou (kugou.com)"]},
+      {"name": "Twitch", "domain": "twitch.tv", "status": "blocked", "alternatives": ["Huya (huya.com)", "Douyu (douyu.com)", "Bilibili Live"]},
+      {"name": "Disney+", "domain": "disneyplus.com", "status": "blocked", "alternatives": []},
+      {"name": "HBO Max", "domain": "hbomax.com", "status": "blocked", "alternatives": []},
+      {"name": "Prime Video", "domain": "primevideo.com", "status": "restricted", "alternatives": []}
+    ],
+    "developer_tools": [
+      {"name": "Google APIs", "domain": "googleapis.com", "status": "blocked", "alternatives": ["Baidu Maps API", "Amap API (lbs.amap.com)"]},
+      {"name": "Firebase", "domain": "firebase.google.com", "status": "blocked", "alternatives": ["Tencent Cloud Base (cloudbase.net)", "Bmob (bmob.cn)"]},
+      {"name": "Google Analytics", "domain": "analytics.google.com", "status": "blocked", "alternatives": ["Baidu Tongji (tongji.baidu.com)", "Umeng (umeng.com)"]},
+      {"name": "Google Fonts", "domain": "fonts.googleapis.com", "status": "slow", "alternatives": ["Self-host fonts or use Chinese CDN mirrors"]},
+      {"name": "Android Google Play", "domain": "play.google.com", "status": "blocked", "alternatives": ["Huawei AppGallery", "Xiaomi GetApps", "Tencent MyApp", "OPPO Software Store", "vivo App Store"]},
+      {"name": "Cloudflare", "domain": "cloudflare.com", "status": "degraded", "alternatives": ["Tencent Cloud", "Alibaba Cloud", "Huawei Cloud"]},
+      {"name": "Vercel", "domain": "vercel.app", "status": "degraded", "alternatives": ["Tencent CloudBase", "Alibaba Cloud"]},
+      {"name": "npm", "domain": "npmjs.com", "status": "accessible_but_slow", "alternatives": ["npmmirror (npmmirror.com)", "Huawei Cloud npm mirror"]},
+      {"name": "Docker Hub", "domain": "hub.docker.com", "status": "restricted", "alternatives": ["Alibaba Cloud Container Registry", "Tencent Cloud TCR"]}
+    ],
+    "navigation_and_maps": [
+      {"name": "Google Maps", "domain": "maps.google.com", "status": "blocked", "alternatives": ["Amap/Gaode (amap.com)", "Baidu Maps (map.baidu.com)", "Tencent Maps (map.qq.com)"]},
+      {"name": "Google Street View", "domain": "google.com/streetview", "status": "blocked", "alternatives": ["Baidu Maps Street View", "Amap Street View"]},
+      {"name": "Waze", "domain": "waze.com", "status": "blocked", "alternatives": ["Amap", "Baidu Maps"]}
+    ],
+    "cloud_and_infrastructure": [
+      {"name": "AWS", "domain": "aws.amazon.com", "status": "restricted", "alternatives": ["Alibaba Cloud (aliyun.com)", "Tencent Cloud (cloud.tencent.com)", "Huawei Cloud (huaweicloud.com)"]},
+      {"name": "Google Cloud Platform", "domain": "cloud.google.com", "status": "blocked", "alternatives": ["Alibaba Cloud", "Tencent Cloud", "Huawei Cloud"]},
+      {"name": "Azure", "domain": "azure.microsoft.com", "status": "accessible_but_slow", "alternatives": ["Alibaba Cloud operated by 21Vianet in China"]}
+    ],
+    "ecommerce": [
+      {"name": "Amazon global", "domain": "amazon.com", "status": "accessible", "alternatives": ["Taobao (taobao.com)", "JD.com (jd.com)", "Pinduoduo (pinduoduo.com)"]},
+      {"name": "eBay", "domain": "ebay.com", "status": "accessible", "alternatives": ["Xianyu (goofish.com)"]},
+      {"name": "Shopify", "domain": "shopify.com", "status": "degraded", "alternatives": ["Youzan (youzan.com)", "WeChat Mini Programs"]}
+    ]
+  }
+}
