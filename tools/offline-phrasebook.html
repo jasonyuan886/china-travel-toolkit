@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇨🇳 China Travel Phrasebook — Offline</title>
+<style>
+  :root {
+    --primary: #e63946;
+    --primary-dark: #c1121f;
+    --bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --text: #1d3557;
+    --text-light: #6c757d;
+    --accent: #f1faee;
+    --gold: #ffd700;
+    --border: #dee2e6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+  .hero h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .hero p { opacity: 0.9; font-size: 0.95rem; }
+  .hero .cta {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.6rem 1.5rem;
+    background: white;
+    color: var(--primary);
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: transform 0.2s;
+  }
+  .hero .cta:hover { transform: scale(1.05); }
+  .search-bar {
+    position: sticky;
+    top: 0;
+    background: white;
+    padding: 0.8rem 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    z-index: 100;
+  }
+  .search-bar input {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 2px solid var(--border);
+    border-radius: 25px;
+    font-size: 1rem;
+    outline: none;
+  }
+  .search-bar input:focus { border-color: var(--primary); }
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    padding: 0.5rem;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    -webkit-overflow-scrolling: touch;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    padding: 0.5rem 1rem;
+    margin: 0 0.3rem;
+    border: none;
+    background: var(--accent);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    color: var(--text);
+  }
+  .tab.active {
+    background: var(--primary);
+    color: white;
+  }
+  .phrases { padding: 1rem; max-width: 800px; margin: 0 auto; }
+  .phrase-card {
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 0.8rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border-left: 4px solid var(--primary);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .phrase-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  .phrase-card .en {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+  .phrase-card .zh {
+    font-size: 1.3rem;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+  .phrase-card .pinyin {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    font-style: italic;
+  }
+  .phrase-card .speak {
+    float: right;
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+  }
+  .phrase-card .speak:hover { opacity: 1; }
+  .emergency-banner {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem;
+    text-align: center;
+  }
+  .emergency-banner h3 { color: #856404; margin-bottom: 0.5rem; }
+  .emergency-numbers {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .emergency-number {
+    text-align: center;
+  }
+  .emergency-number .num {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .emergency-number .label {
+    font-size: 0.8rem;
+    color: var(--text-light);
+  }
+  .footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--text-light);
+    font-size: 0.85rem;
+  }
+  .footer a { color: var(--primary); text-decoration: none; }
+  .big-zh {
+    font-size: 2.5rem;
+    text-align: center;
+    padding: 2rem;
+    background: var(--primary);
+    color: white;
+    margin: 1rem;
+    border-radius: 16px;
+    display: none;
+  }
+  .big-zh.active { display: block; }
+  .big-zh .pinyin-big { font-size: 1rem; opacity: 0.9; margin-top: 0.5rem; }
+  .big-zh .en-big { font-size: 0.95rem; opacity: 0.85; margin-top: 0.3rem; }
+  .hidden { display: none !important; }
+  @media (min-width: 600px) {
+    .hero h1 { font-size: 2.2rem; }
+    .phrase-card .zh { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🇨🇳 China Travel Phrasebook</h1>
+  <p>155 essential phrases — works offline, no VPN needed</p>
+  <a href="https://aihubai.cn/" class="cta" target="_blank">🤖 Try ChinaPal AI Translator</a>
+</div>
+
+<div class="search-bar">
+  <input type="text" id="search" placeholder="🔍 Search phrases (e.g. 'water', 'taxi', 'help')..." autocomplete="off">
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab active" data-cat="all">All</button>
+  <button class="tab" data-cat="restaurant">🍜 Restaurant</button>
+  <button class="tab" data-cat="transportation">🚕 Transport</button>
+  <button class="tab" data-cat="shopping">🛍️ Shopping</button>
+  <button class="tab" data-cat="emergency">🚨 Emergency</button>
+  <button class="tab" data-cat="hotel">🏨 Hotel</button>
+  <button class="tab" data-cat="general">💬 General</button>
+</div>
+
+<div class="emergency-banner" id="emergencyBanner">
+  <h3>🚨 Emergency Numbers in China</h3>
+  <div class="emergency-numbers">
+    <div class="emergency-number"><div class="num">110</div><div class="label">Police</div></div>
+    <div class="emergency-number"><div class="num">120</div><div class="label">Ambulance</div></div>
+    <div class="emergency-number"><div class="num">119</div><div class="label">Fire</div></div>
+    <div class="emergency-number"><div class="num">122</div><div class="label">Traffic</div></div>
+    <div class="emergency-number"><div class="num">12301</div><div class="label">Tourism</div></div>
+  </div>
+</div>
+
+<div class="big-zh" id="bigZh" onclick="this.classList.remove('active')">
+  <div id="bigZhText"></div>
+  <div class="pinyin-big" id="bigPinyin"></div>
+  <div class="en-big" id="bigEn"></div>
+  <div style="margin-top:1rem;font-size:0.85rem;opacity:0.7;">Tap anywhere to close</div>
+</div>
+
+<div class="phrases" id="phrases"></div>
+
+<div class="footer">
+  <p>Made with ❤️ for travelers in China</p>
+  <p>Need real-time AI translation? <a href="https://aihubai.cn/" target="_blank">Try ChinaPal AI</a> — no VPN required, 3 free translations daily.</p>
+  <p>Open source on <a href="https://github.com/jasonyuan886/china-travel-toolkit" target="_blank">GitHub</a></p>
+</div>
+
+<script>
+const PHRASES = {
+  restaurant: [
+    {en:"Hello, we'd like a table for two.",zh:"你好，我们要一张两人桌。",pinyin:"Nǐ hǎo, wǒmen yào yī zhāng liǎng rén zhuō."},
+    {en:"Can I see the menu, please?",zh:"请给我看一下菜单。",pinyin:"Qǐng gěi wǒ kàn yīxià cài dān."},
+    {en:"I'm a vegetarian.",zh:"我吃素。",pinyin:"Wǒ chī sù."},
+    {en:"I don't eat pork.",zh:"我不吃猪肉。",pinyin:"Wǒ bù chī zhūròu."},
+    {en:"I'm allergic to peanuts.",zh:"我对花生过敏。",pinyin:"Wǒ duì huāshēng guòmǐn."},
+    {en:"Is this spicy?",zh:"这个辣吗？",pinyin:"Zhège là ma?"},
+    {en:"Not spicy, please.",zh:"请不要辣。",pinyin:"Qǐng bùyào là."},
+    {en:"A little spicy is fine.",zh:"微辣就可以。",pinyin:"Wēi là jiù kěyǐ."},
+    {en:"Can I have some water?",zh:"请给我一杯水。",pinyin:"Qǐng gěi wǒ yī bēi shuǐ."},
+    {en:"Can I have some more rice?",zh:"请再给我一些米饭。",pinyin:"Qǐng zài gěi wǒ yīxiē mǐfàn."},
+    {en:"Can I have chopsticks?",zh:"请给我一双筷子。",pinyin:"Qǐng gěi wǒ yī shuāng kuàizi."},
+    {en:"Can I have a fork?",zh:"请给我一把叉子。",pinyin:"Qǐng gěi wǒ yī bǎ chāzi."},
+    {en:"This is delicious!",zh:"这个很好吃！",pinyin:"Zhège hěn hǎochī!"},
+    {en:"The bill, please.",zh:"请结账。",pinyin:"Qǐng jiézhàng."},
+    {en:"Can I pay by card?",zh:"可以刷卡吗？",pinyin:"Kěyǐ shuākǎ ma?"},
+    {en:"Can I pay with WeChat/Alipay?",zh:"可以用微信/支付宝吗？",pinyin:"Kěyǐ yòng wēixìn/zhīfùbǎo ma?"},
+    {en:"I'd like to order this dish.",zh:"我想点这个菜。",pinyin:"Wǒ xiǎng diǎn zhège cài."},
+    {en:"What do you recommend?",zh:"你推荐什么？",pinyin:"Nǐ tuījiàn shénme?"},
+    {en:"Do you have an English menu?",zh:"你们有英文菜单吗？",pinyin:"Nǐmen yǒu yīngwén cài dān ma?"},
+    {en:"Excuse me, waiter!",zh:"服务员！",pinyin:"Fúwùyuán!"},
+    {en:"Can I have a beer?",zh:"请给我一瓶啤酒。",pinyin:"Qǐng gěi wǒ yī píng píjiǔ."},
+    {en:"I'd like some hot water.",zh:"我想要热水。",pinyin:"Wǒ xiǎng yào rèshuǐ."},
+    {en:"How much is this?",zh:"这个多少钱？",pinyin:"Zhège duōshǎo qián?"},
+    {en:"Can I get a takeaway box?",zh:"可以打包吗？",pinyin:"Kěyǐ dǎbāo ma?"},
+    {en:"No MSG, please.",zh:"请不要放味精。",pinyin:"Qǐng bùyào fàng wèijīng."}
+  ],
+  transportation: [
+    {en:"Where is the subway station?",zh:"地铁站在哪里？",pinyin:"Dìtiě zhàn zài nǎlǐ?"},
+    {en:"How do I get to this address?",zh:"请问怎么去这个地址？",pinyin:"Qǐngwèn zěnme qù zhège dìzhǐ?"},
+    {en:"Take me to this address, please.",zh:"请带我去这个地址。",pinyin:"Qǐng dài wǒ qù zhège dìzhǐ."},
+    {en:"How much is the fare?",zh:"车费多少钱？",pinyin:"Chēfèi duōshǎo qián?"},
+    {en:"Please turn on the meter.",zh:"请打表。",pinyin:"Qǐng dǎbiǎo."},
+    {en:"Stop here, please.",zh:"请在这里停。",pinyin:"Qǐng zài zhèlǐ tíng."},
+    {en:"I'd like to buy a ticket.",zh:"我想买一张票。",pinyin:"Wǒ xiǎng mǎi yī zhāng piào."},
+    {en:"One ticket to Beijing, please.",zh:"一张去北京的票。",pinyin:"Yī zhāng qù Běijīng de piào."},
+    {en:"What time does the train leave?",zh:"火车几点出发？",pinyin:"Huǒchē jǐdiǎn chūfā?"},
+    {en:"What time does the train arrive?",zh:"火车几点到达？",pinyin:"Huǒchē jǐdiǎn dàodá?"},
+    {en:"Where is the airport?",zh:"机场在哪里？",pinyin:"Jīchǎng zài nǎlǐ?"},
+    {en:"Where is the bathroom?",zh:"洗手间在哪里？",pinyin:"Xǐshǒujiān zài nǎlǐ?"},
+    {en:"I'm lost. Can you help me?",zh:"我迷路了，你能帮我吗？",pinyin:"Wǒ mílù le, nǐ néng bāng wǒ ma?"},
+    {en:"Is this the right bus for...?",zh:"这是去...的公交车吗？",pinyin:"Zhè shì qù... de gōngjiāochē ma?"},
+    {en:"How many stops until...?",zh:"到...还有几站？",pinyin:"Dào... hái yǒu jǐ zhàn?"},
+    {en:"Please call a Didi for me.",zh:"请帮我叫一辆滴滴。",pinyin:"Qǐng bāng wǒ jiào yī liàng dīdī."},
+    {en:"I want to go to the train station.",zh:"我要去火车站。",pinyin:"Wǒ yào qù huǒchē zhàn."},
+    {en:"Which platform does the train leave from?",zh:"火车在哪个站台？",pinyin:"Huǒchē zài nǎge zhàntái?"},
+    {en:"Can you drive slower, please?",zh:"请开慢一点。",pinyin:"Qǐng kāi màn yīdiǎn."},
+    {en:"I need to get off at the next stop.",zh:"我下一站下车。",pinyin:"Wǒ xià yī zhàn xiàchē."},
+    {en:"Where can I buy a metro card?",zh:"哪里可以买交通卡？",pinyin:"Nǎlǐ kěyǐ mǎi jiāotōng kǎ?"},
+    {en:"Is there a direct train?",zh:"有直达的火车吗？",pinyin:"Yǒu zhídá de huǒchē ma?"},
+    {en:"How long does it take to get there?",zh:"到那里需要多长时间？",pinyin:"Dào nàlǐ xūyào duō cháng shíjiān?"},
+    {en:"I need a receipt.",zh:"我需要发票。",pinyin:"Wǒ xūyào fāpiào."},
+    {en:"Can I scan a shared bike here?",zh:"这里可以扫共享单车吗？",pinyin:"Zhèlǐ kěyǐ sǎo gòngxiǎng dānchē ma?"}
+  ],
+  shopping: [
+    {en:"How much does this cost?",zh:"这个多少钱？",pinyin:"Zhège duōshǎo qián?"},
+    {en:"Can you give me a discount?",zh:"可以便宜一点吗？",pinyin:"Kěyǐ piányi yīdiǎn ma?"},
+    {en:"It's too expensive.",zh:"太贵了。",pinyin:"Tài guì le."},
+    {en:"Do you have a smaller size?",zh:"有小一号的吗？",pinyin:"Yǒu xiǎo yī hào de ma?"},
+    {en:"Do you have a larger size?",zh:"有大一号的吗？",pinyin:"Yǒu dà yī hào de ma?"},
+    {en:"Can I try this on?",zh:"我可以试穿吗？",pinyin:"Wǒ kěyǐ shìchuān ma?"},
+    {en:"Where is the fitting room?",zh:"试衣间在哪里？",pinyin:"Shìyījiān zài nǎlǐ?"},
+    {en:"Do you accept credit cards?",zh:"你们接受信用卡吗？",pinyin:"Nǐmen jiēshòu xìnyòngkǎ ma?"},
+    {en:"Can I get a tax refund?",zh:"可以退税吗？",pinyin:"Kěyǐ tuìshuì ma?"},
+    {en:"I'm just looking, thank you.",zh:"我只是看看，谢谢。",pinyin:"Wǒ zhǐshì kànkan, xièxiè."},
+    {en:"Do you have this in another color?",zh:"这个有别的颜色吗？",pinyin:"Zhège yǒu bié de yánsè ma?"},
+    {en:"I'll take it.",zh:"我买了。",pinyin:"Wǒ mǎi le."},
+    {en:"Can I have a bag, please?",zh:"请给我一个袋子。",pinyin:"Qǐng gěi wǒ yī gè dàizi."},
+    {en:"Do you ship internationally?",zh:"可以寄到国外吗？",pinyin:"Kěyǐ jì dào guówài ma?"},
+    {en:"Is there a warranty?",zh:"有保修吗？",pinyin:"Yǒu bǎoxiū ma?"},
+    {en:"Can I return this?",zh:"这个可以退吗？",pinyin:"Zhège kěyǐ tuì ma?"},
+    {en:"Where is the checkout?",zh:"收银台在哪里？",pinyin:"Shōuyíntái zài nǎlǐ?"},
+    {en:"Do you have a receipt?",zh:"可以给我收据吗？",pinyin:"Kěyǐ gěi wǒ shōujù ma?"},
+    {en:"I'd like to buy a SIM card.",zh:"我想买一张电话卡。",pinyin:"Wǒ xiǎng mǎi yī zhāng diànhuà kǎ."},
+    {en:"Where can I find a convenience store?",zh:"附近哪里有便利店？",pinyin:"Fùjìn nǎlǐ yǒu biànlìdiàn?"},
+    {en:"Can you wrap this as a gift?",zh:"可以包装成礼物吗？",pinyin:"Kěyǐ bāozhuāng chéng lǐwù ma?"},
+    {en:"Is this real or fake?",zh:"这是真的还是假的？",pinyin:"Zhè shì zhēn de hái shì jiǎ de?"},
+    {en:"What brand is this?",zh:"这是什么牌子的？",pinyin:"Zhè shì shénme páizi de?"},
+    {en:"I'd like to compare prices.",zh:"我想比较一下价格。",pinyin:"Wǒ xiǎng bǐjiào yīxià jiàgé."},
+    {en:"Where can I buy a power bank?",zh:"哪里可以买充电宝？",pinyin:"Nǎlǐ kěyǐ mǎi chōngdiànbǎo?"}
+  ],
+  emergency: [
+    {en:"Help!",zh:"救命！",pinyin:"Jiùmìng!"},
+    {en:"Call the police!",zh:"报警！",pinyin:"Bàojǐng!"},
+    {en:"Call an ambulance!",zh:"叫救护车！",pinyin:"Jiào jiùhùchē!"},
+    {en:"I need a doctor.",zh:"我需要看医生。",pinyin:"Wǒ xūyào kàn yīshēng."},
+    {en:"I need to go to the hospital.",zh:"我要去医院。",pinyin:"Wǒ yào qù yīyuàn."},
+    {en:"I'm not feeling well.",zh:"我不舒服。",pinyin:"Wǒ bù shūfu."},
+    {en:"I have a stomachache.",zh:"我肚子疼。",pinyin:"Wǒ dùzi téng."},
+    {en:"I have a headache.",zh:"我头疼。",pinyin:"Wǒ tóu téng."},
+    {en:"I have a fever.",zh:"我发烧了。",pinyin:"Wǒ fāshāo le."},
+    {en:"I'm allergic to this medicine.",zh:"我对这种药过敏。",pinyin:"Wǒ duì zhè zhǒng yào guòmǐn."},
+    {en:"I lost my passport.",zh:"我的护照丢了。",pinyin:"Wǒ de hùzhào diū le."},
+    {en:"I lost my wallet.",zh:"我的钱包丢了。",pinyin:"Wǒ de qiánbāo diū le."},
+    {en:"I lost my phone.",zh:"我的手机丢了。",pinyin:"Wǒ de shǒujī diū le."},
+    {en:"My phone was stolen.",zh:"我的手机被偷了。",pinyin:"Wǒ de shǒujī bèi tōu le."},
+    {en:"Where is the nearest police station?",zh:"最近的派出所在哪里？",pinyin:"Zuìjìn de pàichūsuǒ zài nǎlǐ?"},
+    {en:"I need the embassy.",zh:"我需要去大使馆。",pinyin:"Wǒ xūyào qù dàshǐguǎn."},
+    {en:"Fire!",zh:"着火了！",pinyin:"Zháohuǒ le!"},
+    {en:"I can't find my friend/child.",zh:"我找不到我的朋友/孩子了。",pinyin:"Wǒ zhǎo bù dào wǒ de péngyǒu/háizi le."},
+    {en:"Please write it down for me.",zh:"请帮我写下来。",pinyin:"Qǐng bāng wǒ xiě xiàlái."},
+    {en:"I don't understand.",zh:"我听不懂。",pinyin:"Wǒ tīng bù dǒng."},
+    {en:"Do you speak English?",zh:"你会说英语吗？",pinyin:"Nǐ huì shuō yīngyǔ ma?"},
+    {en:"I need to make an emergency call.",zh:"我需要打紧急电话。",pinyin:"Wǒ xūyào dǎ jǐnjí diànhuà."},
+    {en:"Is there a pharmacy nearby?",zh:"附近有药店吗？",pinyin:"Fùjìn yǒu yàodiàn ma?"},
+    {en:"I have travel insurance.",zh:"我有旅行保险。",pinyin:"Wǒ yǒu lǚxíng bǎoxiǎn."},
+    {en:"I need to contact my embassy.",zh:"我需要联系我的大使馆。",pinyin:"Wǒ xūyào liánxì wǒ de dàshǐguǎn."}
+  ],
+  hotel: [
+    {en:"I have a reservation.",zh:"我有预订。",pinyin:"Wǒ yǒu yùdìng."},
+    {en:"My name is...",zh:"我的名字是...",pinyin:"Wǒ de míngzì shì..."},
+    {en:"Can I check in?",zh:"我可以办理入住吗？",pinyin:"Wǒ kěyǐ bànlǐ rùzhù ma?"},
+    {en:"Can I check out?",zh:"我可以退房吗？",pinyin:"Wǒ kěyǐ tuìfáng ma?"},
+    {en:"What time is check-out?",zh:"几点退房？",pinyin:"Jǐdiǎn tuìfáng?"},
+    {en:"Can I have a late check-out?",zh:"可以延迟退房吗？",pinyin:"Kěyǐ yánchí tuìfáng ma?"},
+    {en:"Can you keep my luggage?",zh:"可以寄存行李吗？",pinyin:"Kěyǐ jìcún xínglǐ ma?"},
+    {en:"The Wi-Fi doesn't work.",zh:"Wi-Fi不能用。",pinyin:"Wi-Fi bù néng yòng."},
+    {en:"What's the Wi-Fi password?",zh:"Wi-Fi密码是什么？",pinyin:"Wi-Fi mìmǎ shì shénme?"},
+    {en:"The air conditioning doesn't work.",zh:"空调坏了。",pinyin:"Kōngtiáo huài le."},
+    {en:"Can I get extra towels?",zh:"可以多给几条毛巾吗？",pinyin:"Kěyǐ duō gěi jǐ tiáo máojīn ma?"},
+    {en:"Can I have an extra blanket?",zh:"可以多给一条毯子吗？",pinyin:"Kěyǐ duō gěi yī tiáo tǎnzi ma?"},
+    {en:"Is breakfast included?",zh:"含早餐吗？",pinyin:"Hán zǎocān ma?"},
+    {en:"What time is breakfast?",zh:"早餐几点开始？",pinyin:"Zǎocān jǐdiǎn kāishǐ?"},
+    {en:"Can you call a taxi for me?",zh:"可以帮我叫出租车吗？",pinyin:"Kěyǐ bāng wǒ jiào chūzūchē ma?"},
+    {en:"Please clean my room.",zh:"请打扫我的房间。",pinyin:"Qǐng dǎsǎo wǒ de fángjiān."},
+    {en:"I'd like a room with a view.",zh:"我想要一间有景观的房间。",pinyin:"Wǒ xiǎng yào yī jiān yǒu jǐngguān de fángjiān."},
+    {en:"Can I have a non-smoking room?",zh:"请给我无烟房。",pinyin:"Qǐng gěi wǒ wúyān fáng."},
+    {en:"Is there a safe in the room?",zh:"房间里有保险箱吗？",pinyin:"Fángjiān lǐ yǒu bǎoxiǎnxiāng ma?"},
+    {en:"Where is the elevator?",zh:"电梯在哪里？",pinyin:"Diàntī zài nǎlǐ?"},
+    {en:"I need to extend my stay.",zh:"我需要延长住宿。",pinyin:"Wǒ xūyào yáncháng zhùsù."},
+    {en:"The key card doesn't work.",zh:"房卡刷不了。",pinyin:"Fángkǎ shuā bù liǎo."},
+    {en:"Can I get a wake-up call?",zh:"可以安排叫醒服务吗？",pinyin:"Kěyǐ ānpái jiàoxǐng fúwù ma?"},
+    {en:"Is there a gym in the hotel?",zh:"酒店有健身房吗？",pinyin:"Jiǔdiàn yǒu jiànshēnfáng ma?"},
+    {en:"Can I have a receipt for my stay?",zh:"可以给我住宿发票吗？",pinyin:"Kěyǐ gěi wǒ zhùsù fāpiào ma?"}
+  ],
+  general: [
+    {en:"Hello!",zh:"你好！",pinyin:"Nǐ hǎo!"},
+    {en:"Thank you!",zh:"谢谢！",pinyin:"Xièxiè!"},
+    {en:"You're welcome.",zh:"不客气。",pinyin:"Bù kèqì."},
+    {en:"Excuse me / Sorry.",zh:"不好意思。",pinyin:"Bù hǎoyìsi."},
+    {en:"I'm sorry.",zh:"对不起。",pinyin:"Duìbùqǐ."},
+    {en:"Yes.",zh:"是的。",pinyin:"Shì de."},
+    {en:"No.",zh:"不是。",pinyin:"Bú shì."},
+    {en:"Maybe.",zh:"可能。",pinyin:"Kěnéng."},
+    {en:"OK / Fine.",zh:"好的。",pinyin:"Hǎo de."},
+    {en:"Goodbye!",zh:"再见！",pinyin:"Zàijiàn!"},
+    {en:"How much?",zh:"多少钱？",pinyin:"Duōshǎo qián?"},
+    {en:"Where is...?",zh:"...在哪里？",pinyin:"...zài nǎlǐ?"},
+    {en:"I don't know.",zh:"我不知道。",pinyin:"Wǒ bù zhīdào."},
+    {en:"Can you help me?",zh:"你能帮我吗？",pinyin:"Nǐ néng bāng wǒ ma?"},
+    {en:"Just a moment, please.",zh:"请等一下。",pinyin:"Qǐng děng yīxià."},
+    {en:"I don't speak Chinese.",zh:"我不会说中文。",pinyin:"Wǒ bú huì shuō zhōngwén."},
+    {en:"I only speak a little Chinese.",zh:"我只会说一点中文。",pinyin:"Wǒ zhǐ huì shuō yīdiǎn zhōngwén."},
+    {en:"Can you repeat that?",zh:"你能再说一遍吗？",pinyin:"Nǐ néng zài shuō yī biàn ma?"},
+    {en:"Please speak slowly.",zh:"请说慢一点。",pinyin:"Qǐng shuō màn yīdiǎn."},
+    {en:"What does this mean?",zh:"这是什么意思？",pinyin:"Zhè shì shénme yìsi?"},
+    {en:"My Chinese is not good.",zh:"我的中文不好。",pinyin:"Wǒ de zhōngwén bù hǎo."},
+    {en:"Nice to meet you.",zh:"很高兴认识你。",pinyin:"Hěn gāoxìng rènshi nǐ."},
+    {en:"Cheers!",zh:"干杯！",pinyin:"Gānbēi!"},
+    {en:"It was nice talking to you.",zh:"和你聊天很开心。",pinyin:"Hé nǐ liáotiān hěn kāixīn."},
+    {en:"I'm from [country].",zh:"我来自[国家]。",pinyin:"Wǒ láizì [guójiā]."},
+    {en:"Can I take a photo?",zh:"我可以拍照吗？",pinyin:"Wǒ kěyǐ pāizhào ma?"},
+    {en:"Can you take a photo of me?",zh:"能帮我拍张照吗？",pinyin:"Néng bāng wǒ pāi zhāng zhào ma?"},
+    {en:"Where are you from?",zh:"你来自哪里？",pinyin:"Nǐ láizì nǎlǐ?"},
+    {en:"I love China!",zh:"我爱中国！",pinyin:"Wǒ ài zhōngguó!"},
+    {en:"The food is amazing!",zh:"菜太好吃了！",pinyin:"Cài tài hǎochī le!"}
+  ]
+};
+
+let currentCategory = 'all';
+let searchTerm = '';
+
+function renderPhrases() {
+  const container = document.getElementById('phrases');
+  const emergencyBanner = document.getElementById('emergencyBanner');
+  let html = '';
+  let count = 0;
+
+  const categories = currentCategory === 'all'
+    ? Object.keys(PHRASES)
+    : [currentCategory];
+
+  categories.forEach(cat => {
+    PHRASES[cat].forEach((p, i) => {
+      if (searchTerm) {
+        const term = searchTerm.toLowerCase();
+        if (!p.en.toLowerCase().includes(term) &&
+            !p.zh.includes(searchTerm) &&
+            !p.pinyin.toLowerCase().includes(term)) return;
+      }
+      count++;
+      html += `
+        <div class="phrase-card" onclick="showBig('${p.zh.replace(/'/g,"\\'")}','${p.pinyin.replace(/'/g,"\\'")}','${p.en.replace(/'/g,"\\'")}')">
+          <button class="speak" onclick="event.stopPropagation();speak('${p.zh.replace(/'/g,"\\'")}')">🔊</button>
+          <div class="en">${p.en}</div>
+          <div class="zh">${p.zh}</div>
+          <div class="pinyin">${p.pinyin}</div>
+        </div>`;
+    });
+  });
+
+  if (count === 0) {
+    html = '<p style="text-align:center;color:#6c757d;padding:2rem;">No phrases found. Try a different search.</p>';
+  }
+
+  container.innerHTML = html;
+  emergencyBanner.style.display = (currentCategory === 'emergency' || currentCategory === 'all') ? 'block' : 'none';
+}
+
+function showBig(zh, pinyin, en) {
+  document.getElementById('bigZhText').textContent = zh;
+  document.getElementById('bigPinyin').textContent = pinyin;
+  document.getElementById('bigEn').textContent = en;
+  document.getElementById('bigZh').classList.add('active');
+  speak(zh);
+}
+
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN';
+    u.rate = 0.8;
+    window.speechSynthesis.speak(u);
+  }
+}
+
+document.getElementById('search').addEventListener('input', (e) => {
+  searchTerm = e.target.value;
+  renderPhrases();
+});
+
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentCategory = tab.dataset.cat;
+    renderPhrases();
+  });
+});
+
+renderPhrases();
+</script>
+</body>
+</html>
